@@ -8,6 +8,7 @@ import (
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(w, "Hello, World. It works 12345678!")
+	log.Println("Logging request:", r.Method, r.URL.Path)
 }
 
 func healthzHandler(w http.ResponseWriter, r *http.Request) {

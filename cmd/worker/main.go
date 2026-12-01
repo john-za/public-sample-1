@@ -20,7 +20,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	log.Printf("Worker started, ticking every %s", *interval)
+	log.Printf("Worker started, ticking every %s, time: %s", *interval, time.Now().UTC().Format(time.RFC3339))
 	ticker := time.NewTicker(*interval)
 	defer ticker.Stop()
 

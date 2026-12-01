@@ -24,7 +24,8 @@ func main() {
 	http.HandleFunc("/", helloHandler)
 	http.HandleFunc("/healthz", healthzHandler)
 
-	// Log the current time every 5 minutes alongside serving requests.
+	// Log the current time at startup, then every 5 minutes alongside serving requests.
+	log.Println("Web process time:", time.Now().UTC().Format(time.RFC3339))
 	go func() {
 		for now := range time.Tick(clockInterval) {
 			log.Println("Web process time:", now.UTC().Format(time.RFC3339))

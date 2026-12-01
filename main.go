@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"time"
 )
 
@@ -21,6 +22,14 @@ func healthzHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+	// Tag every log line with the hostname: in Kubernetes that's the pod name,
+	// so lines from different instances can be told apart.
+	host, err := os.Hostname()
+	if err != nil {
+		host = "unknown-host"
+	}
+	log.SetPrefix("[" + host + "] ")
+
 	http.HandleFunc("/", helloHandler)
 	http.HandleFunc("/healthz", healthzHandler)
 

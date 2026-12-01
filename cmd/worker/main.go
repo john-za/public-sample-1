@@ -13,6 +13,14 @@ import (
 )
 
 func main() {
+	// Tag every log line with the hostname: in Kubernetes that's the pod name,
+	// so lines from different instances can be told apart.
+	host, err := os.Hostname()
+	if err != nil {
+		host = "unknown-host"
+	}
+	log.SetPrefix("[" + host + "] ")
+
 	interval := flag.Duration("interval", 10*time.Minute, "time between ticks")
 	flag.Parse()
 

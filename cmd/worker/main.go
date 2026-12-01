@@ -13,7 +13,7 @@ import (
 )
 
 func main() {
-	interval := flag.Duration("interval", 300*time.Second, "time between ticks")
+	interval := flag.Duration("interval", 10*time.Minute, "time between ticks")
 	flag.Parse()
 
 	// Kubernetes sends SIGTERM on shutdown; stop cleanly.
@@ -29,8 +29,8 @@ func main() {
 		case <-ctx.Done():
 			log.Println("Worker stopping")
 			return
-		case <-ticker.C:
-			log.Printf("Worker tick %d", n)
+		case now := <-ticker.C:
+			log.Printf("Worker tick %d, time: %s", n, now.UTC().Format(time.RFC3339))
 		}
 	}
 }

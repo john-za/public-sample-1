@@ -12,7 +12,7 @@ import (
 const clockInterval = 5 * time.Minute
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "Hello, World. It works 123456789!")
+	fmt.Fprintln(w, "Hello, World. It works 1234567890!")
 	log.Println("Logging request:", r.Method, r.URL.Path)
 }
 
